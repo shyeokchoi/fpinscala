@@ -37,6 +37,7 @@ Use this map from chapter number to exercise package and answerkey folder:
    - If the user only shares code or a function name, infer the exercise from `src/main/scala/fpinscala/exercises/` and nearby comments when possible.
    - If the exercise remains ambiguous, ask one concise clarification question.
 2. Read only the relevant exercise source and the user's submitted code.
+   - After grading, coach only the attempted exercises under discussion or exercises the user explicitly asks about, and check whether starter declarations exist before telling the user where to begin.
 3. When chapter and exercise numbers are known, read `answerkey/<folder>/<NN>.hint.md` and include its content verbatim under `Answer-Key Hint`, in its original language.
 4. Analyze the user's solution for behavior, edge cases, Scala style, FP style, stack safety, purity, and unnecessary complexity.
 5. Give progressive hints without revealing a complete replacement implementation.
