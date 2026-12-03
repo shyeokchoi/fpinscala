@@ -79,6 +79,37 @@ enum LazyList[+A]:
   def flatMap[B](f: (=> A) => LazyList[B]): LazyList[B] =
     foldRight(empty)((h, acc) => f(h).append(acc))
 
+  def mapViaUnfold[B](f: (=> A) => B): LazyList[B] =
+    unfold(this)(l => l.headOption.map(h => (f(h), l.drop(1))))
+
+  // Answer:
+  // def mapViaUnfold[B](f: A => B): LazyList[B] =
+  //   unfold(this):
+  //     case Cons(h, t) => Some((f(h()), t()))
+  //     case _ => None
+
+  def takeViaUnfold(n: Int): LazyList[A] =
+    unfold((n, this)):
+      case (1, Cons(h, _))          => Some((h(), (0, empty)))
+      case (v, Cons(h, t)) if v > 1 => Some((h(), (v - 1, t())))
+      case _                        => None
+
+  // My first try (Passed test):
+  // def takeViaUnfold(n: Int): LazyList[A] =
+  //   unfold((n, () => this)): (x, l) =>
+  //     if x == 0 then None
+  //     else
+  //       (x, l()) match
+  //         case (v, Cons(h, t)) if v > 0 => Some((h(), (v - 1, t)))
+  //         case _                        => None
+
+  // Answer:
+  // def takeViaUnfold(n: Int): LazyList[A] =
+  //   unfold((this, n)):
+  //     case (Cons(h, t), 1) => Some((h(), (empty, 0)))
+  //     case (Cons(h, t), n) if n > 1 => Some((h(), (t(), n-1)))
+  //     case _ => None
+
   def startsWith[B](s: LazyList[B]): Boolean = ???
 
 object LazyList:
