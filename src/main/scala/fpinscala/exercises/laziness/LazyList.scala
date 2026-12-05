@@ -144,6 +144,12 @@ enum LazyList[+A]:
   def startsWith[A](prefix: LazyList[A]): Boolean =
     zipAll(prefix).takeWhile(_._2.isDefined).forAll((a1, a2) => a1 == a2)
 
+  def tails: LazyList[LazyList[A]] =
+    val nonEmptySuffixes = unfold(this):
+      case x @ Cons(_, t) => Some(x, t())
+      case _              => None
+    nonEmptySuffixes.append(LazyList(empty[A]))
+
 object LazyList:
   def cons[A](hd: => A, tl: => LazyList[A]): LazyList[A] =
     lazy val head = hd
