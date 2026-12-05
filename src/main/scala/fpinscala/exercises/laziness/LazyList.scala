@@ -110,6 +110,14 @@ enum LazyList[+A]:
   //     case (Cons(h, t), n) if n > 1 => Some((h(), (t(), n-1)))
   //     case _ => None
 
+  def takeWhileViaUnfold(f: A => Boolean): LazyList[A] =
+    unfold(() => this): l =>
+      l() match
+        case Cons(h, t) =>
+          val hh = h()
+          if f(hh) then Some((hh, t)) else None
+        case _ => None
+
   def startsWith[B](s: LazyList[B]): Boolean = ???
 
 object LazyList:
