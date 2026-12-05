@@ -15,34 +15,13 @@ Run the narrowest available test command for the requested fpinscala chapter or 
 - Read exercise source comments and exercise test suites only to map the requested exercise to tests.
 - Report only pass/fail status; never explain or hint at why a failure happened.
 
-## Chapter Map
-
-Use this map from chapter number to exercise package folder:
-
-| Chapter | Exercise Package |
-| --- | --- |
-| 2 | `gettingstarted` |
-| 3 | `datastructures` |
-| 4 | `errorhandling` |
-| 5 | `laziness` |
-| 6 | `state` |
-| 7 | `parallelism` |
-| 8 | `testing` |
-| 9 | `parsing` |
-| 10 | `monoids` |
-| 11 | `monads` |
-| 12 | `applicative` |
-| 13 | `iomonad` |
-| 14 | `localeffects` |
-| 15 | `streamingio` |
-
 ## Workflow
 
 1. Parse the request:
    - If the request gives only chapter `n`, run every test under that chapter's exercise package.
    - If the request gives both chapter `n` and exercise `m`, run the narrowest available tests for exercise `m` within chapter `n`.
    - If the request gives exercise `n.m`, treat `n` as the chapter and `m` as the exercise number within that chapter.
-2. Map chapter `n` to its folder with the chapter map.
+2. Map chapter `n` to its folder with the [Chapter Map](../../../AGENTS.md#chapter-map).
 3. Inspect only these paths:
    - `src/main/scala/fpinscala/exercises/<folder>/`
    - `src/test/scala/fpinscala/exercises/<folder>/`
