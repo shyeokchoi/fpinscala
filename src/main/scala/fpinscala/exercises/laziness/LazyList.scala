@@ -131,7 +131,18 @@ enum LazyList[+A]:
       case (Empty, Cons(h, t)) => Some((None, Some(h())), (empty, t()))
       case _                   => None
 
-  def startsWith[B](s: LazyList[B]): Boolean = ???
+  // def startsWith[B](s: LazyList[B]): Boolean = s match
+  //   case Empty => true
+  //   case _ =>
+  //     this.headOption == s.headOption && (this.drop(1).startsWith(s.drop(1)))
+
+  // def startsWith[B](s: LazyList[B]): Boolean =
+  //   this.zipWith(s)((h1, h2) => h1 == h2).takeWhile(_ == true).toList == s
+  //     .map(_ => true)
+  //     .toList
+
+  def startsWith[A](prefix: LazyList[A]): Boolean =
+    zipAll(prefix).takeWhile(_._2.isDefined).forAll((a1, a2) => a1 == a2)
 
 object LazyList:
   def cons[A](hd: => A, tl: => LazyList[A]): LazyList[A] =
