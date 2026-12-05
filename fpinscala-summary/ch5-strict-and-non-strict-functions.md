@@ -81,3 +81,29 @@ def foldRight[B](z: => B)(f: (A, => B) => B): B =
     case Cons(h, t) => f(h(), t().foldRight(z)(f))
     case _          => z
 ```
+
+## Modularity through non-strictness
+
+- Define a computation once and let each consumer evaluate only the parts it needs.
+
+```scala
+import fpinscala.exercises.laziness.LazyList
+
+@main def lazyListModularity(): Unit =
+  val evens = LazyList.from(1).map: n =>
+    println(s"Doubling $n")
+    n * 2
+
+  println(evens.take(2).toList)
+  println(evens.exists(_ == 6))
+```
+
+- `map` defines how to produce each even number. Each consumer decides when to stop.
+- `take(2).toList` reads the first two values and prints `List(2, 4)`. `exists(_ == 6)` reads through the first match and prints `true`.
+- Changing the search target from 6 to 10 leaves the doubling rule unchanged.
+- Laziness lets us keep the transformation and the stopping rule in separate operations while preserving early termination. A strict `map` over this infinite input would never finish, so the search could never start.
+
+## Memoization in a shared lazy list
+
+- Each node of `evens` caches its mapped value in a `lazy val`. Both consumers read 2, but only the first prints `Doubling 1`.
+- The search reuses 2 and 4 and prints only `Doubling 3`. A new list computes and caches its values independently.
