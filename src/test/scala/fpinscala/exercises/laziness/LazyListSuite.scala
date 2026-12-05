@@ -144,8 +144,15 @@ class LazyListSuite extends PropSuite:
   test("LazyList.hasSubsequence - random lazy lists")(genLazyList ** genLazyList):
     case list1 ** list2 =>
       assertEquals(list1.hasSubsequence(list2), list1.toList.containsSlice(list2.toList))
+ */
 
   test("LazyList.scanRight")(genLazyList): lazyList =>
     assertEquals(lazyList.scanRight(0)(_ + _).toList, lazyList.tails.map(_.toList.sum).toList)
     assertEquals(lazyList.scanRight(1)(_ * _).toList, lazyList.tails.map(_.toList.product).toList)
- */
+
+  test("the first scan result can ignore the input tail")(Gen.unit(())): _ =>
+    val input = cons(1, fail("The input tail was evaluated"))
+
+    val first = input.scanRight(0)((head, _) => head).headOption
+
+    assertEquals(first, Some(1))

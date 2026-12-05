@@ -150,6 +150,13 @@ enum LazyList[+A]:
       case _              => None
     nonEmptySuffixes.append(LazyList(empty[A]))
 
+  def scanRight[B](z: => B)(f: (A, => B) => B): LazyList[B] =
+    foldRight[(B, LazyList[B])]((z, cons(z, empty)))((x, state) =>
+      lazy val suffixState = state
+      val next = f(x, suffixState._1)
+      (next, cons(next, suffixState._2))
+    )._2
+
 object LazyList:
   def cons[A](hd: => A, tl: => LazyList[A]): LazyList[A] =
     lazy val head = hd
