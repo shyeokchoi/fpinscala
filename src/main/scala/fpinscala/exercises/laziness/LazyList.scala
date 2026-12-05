@@ -118,6 +118,19 @@ enum LazyList[+A]:
           if f(hh) then Some((hh, t)) else None
         case _ => None
 
+  def zipWith[B, C](s2: LazyList[B])(f: (A, B) => C): LazyList[C] =
+    unfold((this, s2)):
+      case (Cons(h1, t1), Cons(h2, t2)) => Some(f(h1(), h2()), (t1(), t2()))
+      case _                            => None
+
+  def zipAll[B](s2: LazyList[B]): LazyList[(Option[A], Option[B])] =
+    unfold((this, s2)):
+      case (Cons(h1, t1), Cons(h2, t2)) =>
+        Some((Some(h1()), Some(h2())), (t1(), t2()))
+      case (Cons(h, t), Empty) => Some((Some(h()), None), (t(), empty))
+      case (Empty, Cons(h, t)) => Some((None, Some(h())), (empty, t()))
+      case _                   => None
+
   def startsWith[B](s: LazyList[B]): Boolean = ???
 
 object LazyList:

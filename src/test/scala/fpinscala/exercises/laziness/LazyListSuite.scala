@@ -115,7 +115,6 @@ class LazyListSuite extends PropSuite:
     case n ** lazyList =>
       assertEquals(lazyList.takeWhileViaUnfold(_ != n).toList, lazyList.toList.takeWhile(_ != n))
 
-  /*
   test("LazyList.zipWith")(genLazyList ** genLazyList):
     case first ** second =>
       assertEquals(first.zipWith(second)(_ + _).toList, first.toList.zip(second.toList).map(_ + _))
@@ -123,7 +122,6 @@ class LazyListSuite extends PropSuite:
   test("LazyList.zipAll")(genLazyList ** genLazyList):
     case first ** second =>
       assertEquals(first.zipAll(second).toList, first.toList.map(Some(_)).zipAll(second.toList.map(Some(_)), None, None))
-   */
 
   test("LazyList.startsWith")(genLazyList ** genLazyList):
     case list1 ** list2 =>
