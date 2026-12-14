@@ -40,9 +40,13 @@ object RNG:
       rng2
     )
 
+  // def double(rng: RNG): (Double, RNG) =
+  //   val (n, rng2) = nonNegativeInt(rng)
+  //   (n.toDouble / (Int.MaxValue.toDouble + 1), rng2)
+
+  // double via map
   def double(rng: RNG): (Double, RNG) =
-    val (n, rng2) = nonNegativeInt(rng)
-    (n.toDouble / (Int.MaxValue.toDouble + 1), rng2)
+    map(nonNegativeInt)(_.toDouble / (Int.MaxValue.toDouble + 1))(rng)
 
   def intDouble(rng: RNG): ((Int, Double), RNG) =
     val (n, rng2) = rng.nextInt
